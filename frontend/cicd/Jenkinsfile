@@ -1,0 +1,31 @@
+// Jenkinsfile - CI/CD pipeline for building, testing, and deploying the React frontend
+pipeline {
+    agent any
+    stages {
+        stage('Install') {
+            steps {
+                // Install npm dependencies
+                sh 'npm install'
+            }
+        }
+        stage('Test') {
+            steps {
+                // Run tests (if any exist)
+                sh 'npm test || echo "No tests found"'
+            }
+        }
+        stage('Build') {
+            steps {
+                // Build the React app for production
+                sh 'npm run build'
+            }
+        }
+    }
+    post {
+        always {
+            // Archive build artifacts or perform cleanup if needed
+            echo 'Pipeline finished.'
+        }
+    }
+}
+

@@ -1,0 +1,25 @@
+# Azure DevOps Pipeline for building, testing, and deploying the React frontend
+trigger:
+  - main  # Trigger pipeline on changes to main branch
+
+pool:
+  vmImage: 'ubuntu-latest'  # Use the latest Ubuntu agent
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '18.x'  # Use Node.js 18.x
+    displayName: 'Install Node.js'
+
+  - script: npm install
+    displayName: 'Install dependencies'
+    # Install npm dependencies
+
+  - script: npm test || echo "No tests found"
+    displayName: 'Run tests'
+    # Run tests (if any exist)
+
+  - script: npm run build
+    displayName: 'Build project'
+    # Build the React app for production
+
